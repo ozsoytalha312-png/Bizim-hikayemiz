@@ -1,0 +1,2356 @@
+a<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <!-- Tam Ekran Mobil Uygulama (Standalone PWA) Ayarları -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bizim Hikayemiz">
+    <meta name="theme-color" content="#fbf8f5" id="meta-theme-color">
+    <title>Bizim Hikayemiz — 私たちの物語</title>
+
+    <!-- Dinamik Japon Hanko Uygulama İkonu ve Web App Manifesti -->
+    <script>
+        (function setupPWA() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fbf5f2"/>
+                        <stop offset="100%" stop-color="#f4dce0"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+                <circle cx="256" cy="256" r="172" fill="none" stroke="#c53d43" stroke-width="14" stroke-dasharray="10 6" opacity="0.25"/>
+                <rect x="136" y="136" width="240" height="240" rx="44" fill="#c53d43"/>
+                <rect x="150" y="150" width="212" height="212" rx="34" fill="none" stroke="#fbf8f5" stroke-width="6" opacity="0.5"/>
+                <text x="256" y="302" font-family="serif" font-size="148" font-weight="bold" fill="#fbf8f5" text-anchor="middle">愛</text>
+            </svg>`;
+            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+            const appleIcon = document.createElement('link');
+            appleIcon.rel = 'apple-touch-icon';
+            appleIcon.href = iconUrl;
+            document.head.appendChild(appleIcon);
+
+            const favicon = document.createElement('link');
+            favicon.rel = 'icon';
+            favicon.type = 'image/svg+xml';
+            favicon.href = iconUrl;
+            document.head.appendChild(favicon);
+
+            const manifest = {
+                name: 'Bizim Hikayemiz — 私たちの物語',
+                short_name: 'Bizim Hikayemiz',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#fbf8f5',
+                theme_color: '#d97b8c',
+                orientation: 'portrait',
+                icons: [
+                    { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = URL.createObjectURL(manifestBlob);
+            document.head.appendChild(manifestLink);
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Shippori Mincho & Noto Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================
+           4 JAPON RENK TEMASI
+           ========================================== */
+        :root, [data-theme="sakura"] {
+            --bg-outer: #f2ebe6;
+            --bg-app: #fbf8f5;
+            --bg-card: rgba(255, 253, 250, 0.9);
+            --bg-card-solid: #fffdfa;
+            --bg-soft: #f7ecec;
+            --primary: #d97b8c;
+            --primary-dark: #bc5b6e;
+            --primary-light: rgba(217, 123, 140, 0.16);
+            --hanko-red: #c53d43;
+            --text-main: #2e2928;
+            --text-muted: #7c716e;
+            --border-soft: rgba(168, 134, 138, 0.22);
+            --nav-bg: rgba(251, 248, 245, 0.94);
+            --ema-bg: #f6ebd8;
+            --ema-border: #d9c29c;
+            --petal-rgb: 244, 184, 196;
+        }
+
+        [data-theme="matcha"] {
+            --bg-outer: #e5ebe2;
+            --bg-app: #f7f8f4;
+            --bg-card: rgba(255, 255, 252, 0.9);
+            --bg-card-solid: #fffffc;
+            --bg-soft: #e8efe4;
+            --primary: #6b8e6b;
+            --primary-dark: #517051;
+            --primary-light: rgba(107, 142, 107, 0.18);
+            --hanko-red: #b8423d;
+            --text-main: #293228;
+            --text-muted: #6c7a6b;
+            --border-soft: rgba(107, 142, 107, 0.22);
+            --nav-bg: rgba(247, 248, 244, 0.94);
+            --ema-bg: #f3ecdc;
+            --ema-border: #cfc2a3;
+            --petal-rgb: 200, 223, 196;
+        }
+
+        [data-theme="kyoto"] {
+            --bg-outer: #0d1324;
+            --bg-app: #141c33;
+            --bg-card: rgba(26, 36, 64, 0.88);
+            --bg-card-solid: #1a2440;
+            --bg-soft: #222f52;
+            --primary: #e8a87c;
+            --primary-dark: #d18c5e;
+            --primary-light: rgba(232, 168, 124, 0.18);
+            --hanko-red: #d94e53;
+            --text-main: #f4f1ea;
+            --text-muted: #9aa7c2;
+            --border-soft: rgba(232, 168, 124, 0.2);
+            --nav-bg: rgba(20, 28, 51, 0.94);
+            --ema-bg: #262b42;
+            --ema-border: #594b3e;
+            --petal-rgb: 242, 167, 184;
+        }
+
+        [data-theme="torii"] {
+            --bg-outer: #efeae2;
+            --bg-app: #fcf9f2;
+            --bg-card: rgba(255, 254, 250, 0.92);
+            --bg-card-solid: #fffefa;
+            --bg-soft: #f7eae6;
+            --primary: #c93b2b;
+            --primary-dark: #a62c1e;
+            --primary-light: rgba(201, 59, 43, 0.14);
+            --hanko-red: #c93b2b;
+            --text-main: #292320;
+            --text-muted: #7a6f68;
+            --border-soft: rgba(198, 151, 73, 0.28);
+            --nav-bg: rgba(252, 249, 242, 0.94);
+            --ema-bg: #f5ead4;
+            --ema-border: #d6bc8b;
+            --petal-rgb: 242, 181, 170;
+        }
+
+        /* ==========================================
+           TEMEL STİLLER & SAFE AREA (NATIVE HİS)
+           ========================================== */
+        html, body {
+            overscroll-behavior: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--bg-outer);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .font-jp-serif { font-family: 'Shippori Mincho', serif; }
+
+        .app-shell {
+            background-color: var(--bg-app);
+            background-image:
+                radial-gradient(var(--border-soft) 0.7px, transparent 0.7px),
+                radial-gradient(var(--border-soft) 0.7px, var(--bg-app) 0.7px);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+            transition: background-color 0.3s ease;
+        }
+
+        .safe-header { padding-top: calc(env(safe-area-inset-top, 0px) + 0.85rem); }
+        .safe-bottom-nav { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.6rem); }
+        .safe-main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem); }
+
+        .washi-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.06);
+        }
+
+        .bg-soft-accent { background-color: var(--bg-soft); }
+        .bg-primary { background-color: var(--primary); }
+        .bg-primary:hover { background-color: var(--primary-dark); }
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--text-muted); }
+        .border-soft { border-color: var(--border-soft); }
+
+        .hanko-stamp {
+            border: 1.5px solid var(--hanko-red);
+            color: var(--hanko-red);
+            font-family: 'Shippori Mincho', serif;
+            line-height: 1;
+            box-shadow: inset 0 0 0 1px rgba(197, 61, 67, 0.15);
+        }
+
+        .ema-plaque {
+            background: var(--ema-bg);
+            border: 1.5px solid var(--ema-border);
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.08);
+        }
+
+        .bottom-nav {
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .polaroid-card {
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+        }
+        .polaroid-card:active { transform: scale(0.97); }
+
+        .lazy-img {
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .custom-input {
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border-soft);
+        }
+        .custom-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-panel { animation: fadeSlideUp 0.22s ease forwards; }
+
+        /* 60 FPS Canvas Sakura */
+        #sakura-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            border: 2px solid var(--primary);
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+        .pin-dot.filled {
+            background-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body data-theme="sakura" class="min-h-screen flex justify-center">
+
+    <!-- 60 FPS Donanım Hızlandırmalı Sakura Canvas -->
+    <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+    <!-- Uygulama İçi 4 Haneli PIN Gizlilik Perdesi -->
+    <div id="pin-lock-screen" class="fixed inset-0 z-[80] hidden flex-col items-center justify-center p-6" style="background: var(--bg-app);">
+        <div class="w-full max-w-xs text-center space-y-6">
+            <div class="space-y-2">
+                <div class="hanko-stamp w-14 h-14 rounded-2xl flex items-center justify-center text-3xl font-bold mx-auto">愛</div>
+                <h2 id="pin-screen-title" class="font-jp-serif text-xl font-bold">Uygulama Kilidi</h2>
+                <p id="pin-screen-subtitle" class="text-xs text-muted">Devam etmek için 4 haneli PIN kodunu gir</p>
+            </div>
+
+            <div class="flex items-center justify-center gap-4 py-2" id="pin-dots">
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+            </div>
+
+            <p id="pin-error-msg" class="text-xs text-red-500 font-medium h-4"></p>
+
+            <div class="grid grid-cols-3 gap-3 max-w-[240px] mx-auto">
+                <button data-pin-num="1" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">1</button>
+                <button data-pin-num="2" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">2</button>
+                <button data-pin-num="3" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">3</button>
+                <button data-pin-num="4" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">4</button>
+                <button data-pin-num="5" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">5</button>
+                <button data-pin-num="6" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">6</button>
+                <button data-pin-num="7" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">7</button>
+                <button data-pin-num="8" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">8</button>
+                <button data-pin-num="9" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">9</button>
+                <button id="pin-cancel-btn" class="h-14 rounded-2xl text-xs font-semibold text-muted active:scale-90 transition hidden">İptal</button>
+                <div id="pin-spacer" class="h-14"></div>
+                <button data-pin-num="0" class="pin-key h-14 rounded-2xl bg-soft-accent font-jp-serif text-xl font-bold active:scale-90 transition">0</button>
+                <button id="pin-backspace-btn" class="h-14 rounded-2xl bg-soft-accent flex items-center justify-center text-muted active:scale-90 transition" aria-label="Sil">
+                    <i data-lucide="delete" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ana Uygulama Çerçevesi -->
+    <div class="app-shell w-full max-w-md min-h-screen relative flex flex-col sm:shadow-2xl overflow-x-hidden z-20">
+
+        <!-- Üst Başlık -->
+        <header class="safe-header sticky top-0 z-30 px-5 pb-3 flex items-center justify-between border-b border-soft" style="background: var(--nav-bg); backdrop-filter: blur(12px);">
+            <div class="flex items-center gap-3">
+                <div class="hanko-stamp w-9 h-9 rounded-lg flex items-center justify-center text-base font-bold shrink-0 select-none" title="Ai (Aşk)">愛</div>
+                <div>
+                    <h1 class="font-jp-serif text-lg font-bold leading-tight tracking-tight">Bizim Hikayemiz</h1>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <p id="sync-status-text" class="text-[10px] text-muted font-medium tracking-wide">Güvenli Bağlantı...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="e2ee-badge" title="Uçtan Uca AES-256 Şifreli" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-full bg-soft-accent text-[10px] font-semibold text-primary">
+                    <i data-lucide="shield-check" class="w-3 h-3"></i> E2EE
+                </span>
+                <button id="btn-open-settings" aria-label="Ayarlar" class="w-10 h-10 rounded-full bg-soft-accent flex items-center justify-center text-primary hover:opacity-80 transition active:scale-95">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Ana İçerik Alanı -->
+        <main class="safe-main flex-1 px-5 pt-4 space-y-5">
+
+            <!-- ================= 1. SEKME: ANA SAYFA ================= -->
+            <section id="tab-home" class="tab-panel space-y-5">
+
+                <!-- Kahraman İlişki Sayacı Kartı -->
+                <div class="washi-card rounded-3xl p-6 text-center relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-soft-accent text-xs font-medium text-primary mb-3">
+                        <span id="hero-partner-1" class="font-jp-serif font-semibold">Sen</span>
+                        <span class="text-[10px]">🌸</span>
+                        <span id="hero-partner-2" class="font-jp-serif font-semibold">Ben</span>
+                    </div>
+
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium">Birlikte Geçen Zaman</p>
+
+                    <div class="my-2 flex items-baseline justify-center gap-2">
+                        <span id="counter-total-days" class="font-jp-serif text-5xl font-bold text-primary tracking-tight">0</span>
+                        <span class="font-jp-serif text-lg text-muted">Gün</span>
+                    </div>
+
+                    <!-- Yıl / Ay / Gün Özeti -->
+                    <p id="counter-ymd-summary" class="text-xs font-medium text-primary mb-1">0 Yıl · 0 Ay · 0 Gün</p>
+                    <p id="counter-start-date-label" class="text-[11px] text-muted mb-5">Başlangıç: -</p>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div class="bg-soft-accent rounded-2xl py-2.5 px-2 border border-soft">
+                            <div id="counter-hours" class="text-lg font-bold tabular-nums leading-none">00</div>
+                            <div class="text-[10px] text-muted mt-1 uppercase tracking-wider">Saat</div>
+                        </div>
+                        <div class="bg-soft-accent rounded-2xl py-2.5 px-2 border border-soft">
+                            <div id="counter-minutes" class="text-lg font-bold tabular-nums leading-none">00</div>
+                            <div class="text-[10px] text-muted mt-1 uppercase tracking-wider">Dakika</div>
+                        </div>
+                        <div class="bg-soft-accent rounded-2xl py-2.5 px-2 border border-soft">
+                            <div id="counter-seconds" class="text-lg font-bold text-primary tabular-nums leading-none">00</div>
+                            <div class="text-[10px] text-muted mt-1 uppercase tracking-wider">Saniye</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sıradaki Dönüm Noktası -->
+                <div class="washi-card rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl bg-soft-accent flex items-center justify-center text-lg shrink-0">🏮</div>
+                            <div class="min-w-0">
+                                <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Sıradaki Dönüm Noktası</p>
+                                <h3 id="milestone-title" class="font-jp-serif font-bold text-sm truncate mt-0.5">Hesaplanıyor...</h3>
+                                <p id="milestone-date" class="text-[11px] text-muted">-</p>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0 bg-soft-accent px-3 py-1.5 rounded-2xl border border-soft">
+                            <span id="milestone-remaining" class="block text-lg font-bold text-primary leading-none">-</span>
+                            <span class="text-[10px] text-muted">gün kaldı</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="w-full h-2 rounded-full bg-soft-accent overflow-hidden">
+                            <div id="milestone-progress-bar" class="h-full rounded-full bg-primary transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-muted">
+                            <span>İlerleme</span>
+                            <span id="milestone-percent">%0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ema Dilek Tahtası / Günün Notu -->
+                <div class="ema-plaque rounded-3xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full" style="background: var(--hanko-red);"></span>
+                            <h3 class="text-xs font-bold tracking-wider uppercase text-muted">Ema Dilek Tahtası · Günün Notu</h3>
+                        </div>
+                        <button id="btn-edit-note" class="text-[11px] font-semibold text-primary flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/60 hover:opacity-80 transition">
+                            <i data-lucide="pen-line" class="w-3 h-3"></i>
+                            Yaz
+                        </button>
+                    </div>
+                    <p id="daily-note-text" class="font-jp-serif text-base leading-relaxed italic">
+                        "Seninle geçen her mevsim, Tokyo'da bahar gibi..."
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="hanko-stamp text-[10px] px-1.5 py-0.5 rounded font-bold">縁 · Bağımız</span>
+                    </div>
+                </div>
+
+                <!-- Günün Aşk Falı (Omikuji) -->
+                <div class="washi-card rounded-3xl p-5 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-widest text-muted font-semibold">おみくじ · Omikuji</p>
+                            <h3 class="font-jp-serif text-base font-bold">Günün Aşk Falı</h3>
+                        </div>
+                        <button id="btn-draw-omikuji" class="bg-primary text-white px-4 py-2 rounded-2xl text-xs font-semibold shadow-sm active:scale-95 transition flex items-center gap-1.5">
+                            <span>🎋</span>
+                            <span>Fal Çek</span>
+                        </button>
+                    </div>
+                    <div id="omikuji-result" class="bg-soft-accent rounded-2xl p-4 border border-soft text-center space-y-1.5">
+                        <p class="text-xs text-muted">Bugünün romantik Japon falını ve aktivite önerisini görmek için <strong>Fal Çek</strong> butonuna dokun.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= 2. SEKME: FOTOĞRAFLAR ================= -->
+            <section id="tab-photos" class="tab-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-jp-serif text-2xl font-bold">Anı Galerisi</h2>
+                        <p class="text-xs text-muted">思い出 · Şifreli özel karelerimiz</p>
+                    </div>
+                    <button id="btn-open-add-photo" class="bg-primary text-white px-4 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        Anı Ekle
+                    </button>
+                </div>
+
+                <div id="photos-grid" class="grid grid-cols-2 gap-3.5"></div>
+
+                <div id="photos-empty" class="hidden space-y-3">
+                    <div class="washi-card rounded-3xl p-6 text-center space-y-2.5">
+                        <div class="w-14 h-14 rounded-2xl bg-soft-accent text-2xl flex items-center justify-center mx-auto">🎞️</div>
+                        <h3 class="font-jp-serif font-bold text-base">Henüz bir anı eklenmemiş</h3>
+                        <p class="text-xs text-muted leading-relaxed">Fotoğraflar cihazınızda sıkıştırılıp AES-256 ile şifrelenerek sadece ikinize özel saklanır.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. SEKME: TAKVİM ================= -->
+            <section id="tab-calendar" class="tab-panel hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-jp-serif text-2xl font-bold">Takvimimiz</h2>
+                        <p class="text-xs text-muted">カレンダー · Özel günler ve planlar</p>
+                    </div>
+                    <button id="btn-today-calendar" class="bg-soft-accent text-primary px-3.5 py-2 rounded-xl text-xs font-semibold hover:opacity-80 transition">
+                        Bugün
+                    </button>
+                </div>
+
+                <div class="washi-card rounded-3xl p-4">
+                    <div class="flex items-center justify-between mb-4 px-1">
+                        <button id="btn-prev-month" class="w-9 h-9 rounded-full bg-soft-accent flex items-center justify-center text-primary active:scale-90 transition">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <h3 id="calendar-month-year" class="font-jp-serif text-lg font-bold capitalize">Ocak 2026</h3>
+                        <button id="btn-next-month" class="w-9 h-9 rounded-full bg-soft-accent flex items-center justify-center text-primary active:scale-90 transition">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-1 text-center mb-2">
+                        <span class="text-[11px] font-semibold text-muted">Pzt</span>
+                        <span class="text-[11px] font-semibold text-muted">Sal</span>
+                        <span class="text-[11px] font-semibold text-muted">Çar</span>
+                        <span class="text-[11px] font-semibold text-muted">Per</span>
+                        <span class="text-[11px] font-semibold text-muted">Cum</span>
+                        <span class="text-[11px] font-semibold text-muted">Cmt</span>
+                        <span class="text-[11px] font-semibold text-muted">Paz</span>
+                    </div>
+
+                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-1"></div>
+                </div>
+
+                <div class="washi-card rounded-3xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-soft pb-3">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Seçili Tarih</p>
+                            <h4 id="selected-date-label" class="font-jp-serif font-bold text-base mt-0.5">-</h4>
+                        </div>
+                        <button id="btn-toggle-event-form" class="bg-primary text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1 active:scale-95 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            Plan Ekle
+                        </button>
+                    </div>
+
+                    <form id="calendar-event-form" class="hidden space-y-3 bg-soft-accent p-3.5 rounded-2xl">
+                        <div>
+                            <label class="block text-xs font-medium text-muted mb-1">Başlık</label>
+                            <input type="text" id="event-title-input" required placeholder="Örn: Ramen gecesi, Yıldönümü..." class="custom-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-muted mb-1">Kategori</label>
+                            <select id="event-category-input" class="custom-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                                <option value="Buluşma">☕ Buluşma</option>
+                                <option value="Özel Gün">🌸 Özel Gün</option>
+                                <option value="Seyahat">✈️ Seyahat</option>
+                                <option value="Not">💌 Not</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-muted mb-1">Detay (İsteğe bağlı)</label>
+                            <textarea id="event-note-input" rows="2" placeholder="Küçük bir not..." class="custom-input w-full rounded-xl px-3.5 py-2 text-sm resize-none"></textarea>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button type="submit" class="flex-1 bg-primary text-white py-2.5 rounded-xl text-xs font-semibold shadow-sm">Kaydet</button>
+                            <button type="button" id="btn-cancel-event" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-muted">İptal</button>
+                        </div>
+                    </form>
+
+                    <div id="selected-date-events" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- ================= 4. SEKME: LİSTEMİZ ================= -->
+            <section id="tab-bucket" class="tab-panel hidden space-y-4">
+                <div>
+                    <h2 class="font-jp-serif text-2xl font-bold">Listemiz</h2>
+                    <p class="text-xs text-muted">やりたいこと · Birlikte gerçekleştireceğimiz hayaller</p>
+                </div>
+
+                <div class="washi-card rounded-3xl p-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                        <span>Tamamlanan Hedefler</span>
+                        <span id="bucket-progress-text" class="text-primary">0 / 0</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-soft-accent overflow-hidden">
+                        <div id="bucket-progress-bar" class="h-full rounded-full bg-primary transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <form id="bucket-form" class="washi-card rounded-3xl p-4 space-y-3">
+                    <div class="flex gap-2">
+                        <input type="text" id="bucket-input" required placeholder="Yeni bir ortak hayal ekle..." class="custom-input flex-1 rounded-2xl px-4 py-2.5 text-sm">
+                        <button type="submit" class="bg-primary text-white px-4 rounded-2xl font-semibold flex items-center justify-center shrink-0 active:scale-95 transition">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                        <label class="cursor-pointer shrink-0">
+                            <input type="radio" name="bucket-cat" value="Gezi" checked class="peer hidden">
+                            <span class="block text-[11px] font-medium px-3 py-1.5 rounded-full bg-soft-accent text-muted peer-checked:bg-primary peer-checked:text-white transition">✈️ Gezi</span>
+                        </label>
+                        <label class="cursor-pointer shrink-0">
+                            <input type="radio" name="bucket-cat" value="Film/Anime" class="peer hidden">
+                            <span class="block text-[11px] font-medium px-3 py-1.5 rounded-full bg-soft-accent text-muted peer-checked:bg-primary peer-checked:text-white transition">🎬 Film/Anime</span>
+                        </label>
+                        <label class="cursor-pointer shrink-0">
+                            <input type="radio" name="bucket-cat" value="Yemek" class="peer hidden">
+                            <span class="block text-[11px] font-medium px-3 py-1.5 rounded-full bg-soft-accent text-muted peer-checked:bg-primary peer-checked:text-white transition">🍜 Yemek</span>
+                        </label>
+                        <label class="cursor-pointer shrink-0">
+                            <input type="radio" name="bucket-cat" value="Hayaller" class="peer hidden">
+                            <span class="block text-[11px] font-medium px-3 py-1.5 rounded-full bg-soft-accent text-muted peer-checked:bg-primary peer-checked:text-white transition">✨ Hayaller</span>
+                        </label>
+                    </div>
+                </form>
+
+                <div class="flex gap-1.5 bg-soft-accent p-1 rounded-2xl">
+                    <button data-filter="all" class="bucket-filter-btn flex-1 py-2 rounded-xl text-xs font-semibold transition bg-white/90 text-primary shadow-sm">Tümü</button>
+                    <button data-filter="pending" class="bucket-filter-btn flex-1 py-2 rounded-xl text-xs font-semibold transition text-muted">Yapılacaklar</button>
+                    <button data-filter="completed" class="bucket-filter-btn flex-1 py-2 rounded-xl text-xs font-semibold transition text-muted">Tamamlandı</button>
+                </div>
+
+                <div id="bucket-list-container" class="space-y-2.5"></div>
+
+                <div id="bucket-empty" class="hidden washi-card rounded-3xl p-8 text-center space-y-2">
+                    <span class="text-2xl">🎋</span>
+                    <p class="text-sm font-medium">Bu kategoride henüz bir madde yok</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Alt Navigasyon Çubuğu -->
+        <nav class="bottom-nav safe-bottom-nav fixed bottom-0 w-full max-w-md z-30 px-4 pt-2.5 flex items-center justify-around">
+            <button data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-primary transition">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-[10px] font-semibold">Ana Sayfa</span>
+            </button>
+            <button data-tab="photos" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-muted transition">
+                <i data-lucide="images" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Fotoğraflar</span>
+            </button>
+            <button data-tab="calendar" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-muted transition">
+                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Takvim</span>
+            </button>
+            <button data-tab="bucket" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-muted transition">
+                <i data-lucide="list-todo" class="w-5 h-5"></i>
+                <span class="text-[10px] font-medium">Listemiz</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ================= MODALLAR ================= -->
+
+    <!-- 0. Çift Katmanlı Güvenli Giriş / Oda Kurulum Modalı -->
+    <div id="modal-room-setup" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/65 backdrop-blur-md p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto no-scrollbar" style="background: var(--bg-card-solid);">
+            <div class="text-center space-y-2">
+                <div class="hanko-stamp w-12 h-12 rounded-xl flex items-center justify-center text-2xl font-bold mx-auto">愛</div>
+                <h3 class="font-jp-serif text-xl font-bold">Güvenli Ortak Alan</h3>
+                <p class="text-xs text-muted leading-relaxed">
+                    Tüm anılarınız <strong>AES-256</strong> ile şifrelenir. Çift Kodu ve Gizli Şifre olmadan kimse erişemez.
+                </p>
+            </div>
+
+            <!-- Mod Seçici: Katıl / Yeni Oluştur -->
+            <div class="flex gap-1.5 bg-soft-accent p-1 rounded-2xl">
+                <button type="button" id="auth-tab-join" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-white/90 text-primary shadow-sm transition">Odaya Katıl</button>
+                <button type="button" id="auth-tab-create" class="flex-1 py-2 rounded-xl text-xs font-semibold text-muted transition">Yeni Oda Oluştur</button>
+            </div>
+
+            <p id="auth-error-banner" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-2xl p-3 text-center font-medium"></p>
+
+            <!-- Odaya Katıl Formu -->
+            <form id="join-room-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Çift Kodu</label>
+                    <input type="text" id="join-room-code" required placeholder="Örn: SAKURA-8492" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm uppercase tracking-wider font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Gizli Şifre</label>
+                    <input type="password" id="join-room-pass" required minlength="6" placeholder="En az 6 karakter" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+                <button type="submit" id="btn-join-submit" class="w-full bg-primary text-white py-3.5 rounded-2xl text-sm font-semibold shadow-md active:scale-95 transition">
+                    Şifreyi Çöz ve Gir
+                </button>
+            </form>
+
+            <!-- Yeni Oda Oluştur Formu -->
+            <form id="create-room-form" class="hidden space-y-3">
+                <div class="p-3 rounded-2xl bg-soft-accent border border-soft flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-muted font-semibold">Oluşturulacak Çift Kodu</p>
+                        <code id="preview-new-code" class="font-jp-serif text-base font-bold text-primary tracking-widest">SAKURA-0000</code>
+                    </div>
+                    <button type="button" id="btn-regen-code" class="w-9 h-9 rounded-xl bg-white/70 flex items-center justify-center text-primary active:scale-90 transition" title="Yeni Kod Üret">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Gizli Şifre Belirle (En az 6 karakter)</label>
+                    <input type="password" id="create-room-pass" required minlength="6" placeholder="İkinizin bileceği gizli şifre" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Şifre Tekrar</label>
+                    <input type="password" id="create-room-pass2" required minlength="6" placeholder="Şifreyi tekrar girin" class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+                <button type="submit" id="btn-create-submit" class="w-full bg-primary text-white py-3.5 rounded-2xl text-sm font-semibold shadow-md active:scale-95 transition">
+                    🌸 Şifreli Odayı Başlat
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 1. Ayarlar & Güvenlik Merkezi Modalı -->
+    <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto no-scrollbar" style="background: var(--bg-card-solid);">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-jp-serif text-xl font-bold">Ayarlar & Güvenlik</h3>
+                    <p class="text-[11px] text-muted">設定 · Tema, gizlilik ve cihazlar</p>
+                </div>
+                <button data-close-modal="modal-settings" class="w-8 h-8 rounded-full bg-soft-accent flex items-center justify-center text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Güvenlik Merkezi -->
+            <div class="p-4 rounded-2xl bg-soft-accent border border-soft space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Güvenlik Merkezi
+                    </span>
+                    <button type="button" id="btn-logout-room" class="text-[11px] font-semibold text-red-500 hover:underline">Çıkış Yap</button>
+                </div>
+
+                <!-- Çift Kodu -->
+                <div class="flex items-center justify-between gap-2 bg-white/50 p-2.5 rounded-xl">
+                    <div>
+                        <p class="text-[10px] text-muted">Çift Kodunuz</p>
+                        <code id="settings-room-code" class="font-jp-serif text-base font-bold tracking-widest text-primary">-</code>
+                    </div>
+                    <button type="button" id="btn-copy-room-code" class="bg-primary text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        Kopyala
+                    </button>
+                </div>
+
+                <!-- Odayı Kilitle (2 Cihaz Kilidi) -->
+                <div class="flex items-center justify-between pt-1">
+                    <div class="pr-2">
+                        <p class="text-xs font-semibold">Odayı Kilitle (Yeni Girişleri Kapat)</p>
+                        <p class="text-[10px] text-muted">İkiniz de girdikten sonra açın; 3. cihaz giremez.</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="settings-room-lock-toggle" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-primary after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                    </label>
+                </div>
+
+                <!-- Yetkili Cihazlar Listesi -->
+                <div class="space-y-1.5 pt-1 border-t border-soft">
+                    <p class="text-[10px] font-semibold text-muted uppercase tracking-wider">Yetkili Cihazlar (<span id="device-count">0</span>)</p>
+                    <div id="authorized-devices-list" class="space-y-1.5"></div>
+                </div>
+
+                <!-- 4 Haneli PIN Kilidi -->
+                <div class="flex items-center justify-between pt-2 border-t border-soft">
+                    <div>
+                        <p class="text-xs font-semibold">Uygulama Kilidi (4 Haneli PIN)</p>
+                        <p id="pin-status-label" class="text-[10px] text-muted">Kapalı</p>
+                    </div>
+                    <button type="button" id="btn-manage-pin" class="px-3 py-1.5 rounded-xl bg-white/70 text-xs font-semibold text-primary border border-soft active:scale-95 transition">
+                        Ayarla
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kişiselleştirme Formu -->
+            <form id="settings-form" class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1">1. İsim</label>
+                        <input type="text" id="settings-p1" required placeholder="Sen" class="custom-input w-full rounded-2xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1">2. İsim</label>
+                        <input type="text" id="settings-p2" required placeholder="Ben" class="custom-input w-full rounded-2xl px-3.5 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">İlişki Başlangıç Tarihi</label>
+                    <input type="date" id="settings-start-date" required class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-2">Japon Renk Teması</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" data-theme-choice="sakura" class="theme-choice-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-soft text-left transition">
+                            <span class="w-6 h-6 rounded-full shrink-0" style="background: #d97b8c;"></span>
+                            <span class="text-xs font-medium">🌸 Sakura</span>
+                        </button>
+                        <button type="button" data-theme-choice="matcha" class="theme-choice-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-soft text-left transition">
+                            <span class="w-6 h-6 rounded-full shrink-0" style="background: #6b8e6b;"></span>
+                            <span class="text-xs font-medium">🍵 Matcha</span>
+                        </button>
+                        <button type="button" data-theme-choice="kyoto" class="theme-choice-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-soft text-left transition">
+                            <span class="w-6 h-6 rounded-full shrink-0" style="background: #141c33; border: 2px solid #e8a87c;"></span>
+                            <span class="text-xs font-medium">🏮 Kyoto Gecesi</span>
+                        </button>
+                        <button type="button" data-theme-choice="torii" class="theme-choice-btn flex items-center gap-2.5 p-2.5 rounded-2xl border border-soft text-left transition">
+                            <span class="w-6 h-6 rounded-full shrink-0" style="background: #c93b2b;"></span>
+                            <span class="text-xs font-medium">⛩️ Torii</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-soft-accent border border-soft">
+                    <div>
+                        <p class="text-xs font-semibold">60 FPS Sakura Yaprakları</p>
+                        <p class="text-[10px] text-muted">Arka planda pil dostu canvas efekti</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="settings-sakura-toggle" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-primary after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-2xl text-sm font-semibold shadow-md active:scale-95 transition">
+                    Ayarları Kaydet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Ema Dilek Tahtası Modalı -->
+    <div id="modal-note" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4" style="background: var(--bg-card-solid);">
+            <div class="flex items-center justify-between">
+                <h3 class="font-jp-serif text-xl font-bold">Ema Dilek Tahtası</h3>
+                <button data-close-modal="modal-note" class="w-8 h-8 rounded-full bg-soft-accent flex items-center justify-center text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="note-form" class="space-y-4">
+                <textarea id="note-textarea" rows="4" required placeholder="Ona güzel bir dilek veya not bırak..." class="custom-input w-full rounded-2xl p-4 text-sm resize-none"></textarea>
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-2xl text-sm font-semibold shadow-md active:scale-95 transition">
+                    Tahtaya As
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Fotoğraf Ekle Modalı -->
+    <div id="modal-add-photo" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto no-scrollbar" style="background: var(--bg-card-solid);">
+            <div class="flex items-center justify-between">
+                <h3 class="font-jp-serif text-xl font-bold">Yeni Anı Ekle</h3>
+                <button data-close-modal="modal-add-photo" class="w-8 h-8 rounded-full bg-soft-accent flex items-center justify-center text-muted">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form id="add-photo-form" class="space-y-3.5">
+                <div>
+                    <label for="photo-file-input" class="block w-full aspect-[4/3] rounded-2xl border-2 border-dashed border-soft bg-soft-accent flex flex-col items-center justify-center cursor-pointer overflow-hidden relative hover:opacity-90 transition">
+                        <img id="photo-preview" src="" alt="Önizleme" class="hidden w-full h-full object-cover">
+                        <div id="photo-placeholder" class="text-center p-4">
+                            <i data-lucide="upload-cloud" class="w-8 h-8 text-primary mx-auto mb-2"></i>
+                            <p class="text-xs font-semibold">Fotoğraf Seç</p>
+                            <p class="text-[11px] text-muted mt-0.5">WebP sıkıştırma + AES-256 şifreleme</p>
+                        </div>
+                    </label>
+                    <input type="file" id="photo-file-input" accept="image/*" class="hidden">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Başlık</label>
+                    <input type="text" id="photo-title-input" required placeholder="Örn: Boğaz'da kahve..." class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1">Tarih</label>
+                        <input type="date" id="photo-date-input" required class="custom-input w-full rounded-2xl px-3 py-2.5 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-muted mb-1">Konum (İsteğe bağlı)</label>
+                        <input type="text" id="photo-location-input" placeholder="Örn: Karaköy" class="custom-input w-full rounded-2xl px-3 py-2.5 text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-muted mb-1">Anı Notu</label>
+                    <textarea id="photo-desc-input" rows="2" placeholder="O günden küçük bir hatıra..." class="custom-input w-full rounded-2xl px-4 py-2.5 text-sm resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="btn-save-photo" class="w-full bg-primary text-white py-3 rounded-2xl text-sm font-semibold shadow-md active:scale-95 transition">
+                    Şifrele ve Kaydet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Fotoğraf Lightbox -->
+    <div id="modal-lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/92 backdrop-blur-md p-4">
+        <div class="w-full max-w-md flex items-center justify-between text-white mb-3">
+            <div class="text-xs opacity-85 font-medium flex items-center gap-2">
+                <span id="lightbox-date"></span>
+                <span id="lightbox-location" class="opacity-75"></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btn-lightbox-delete" class="w-9 h-9 rounded-full bg-red-500/20 text-red-300 flex items-center justify-center hover:bg-red-500/40 transition" title="Sil">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+                <button data-close-modal="modal-lightbox" class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div class="w-full max-w-md rounded-3xl overflow-hidden bg-black/40 shadow-2xl">
+            <img id="lightbox-img" src="" alt="Anı" class="w-full max-h-[62vh] object-contain mx-auto">
+        </div>
+        <div class="w-full max-w-md text-white mt-4 px-1">
+            <h3 id="lightbox-title" class="font-jp-serif text-xl font-bold"></h3>
+            <p id="lightbox-desc" class="text-sm text-white/80 mt-1 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- 5. Özel Onay Modalı -->
+    <div id="modal-confirm" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+        <div class="w-full max-w-xs rounded-3xl p-6 shadow-2xl text-center space-y-4" style="background: var(--bg-card-solid);">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-500 flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="font-semibold text-base">Emin misin?</h3>
+                <p id="confirm-message" class="text-xs text-muted mt-1">Bu öğe kalıcı olarak silinecek.</p>
+            </div>
+            <div class="flex gap-2.5 pt-1">
+                <button id="btn-confirm-cancel" class="flex-1 py-2.5 rounded-2xl text-xs font-semibold bg-soft-accent text-muted">Vazgeç</button>
+                <button id="btn-confirm-ok" class="flex-1 py-2.5 rounded-2xl text-xs font-semibold bg-red-500 text-white shadow-sm">Evet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim (Toast) -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[90] hidden px-5 py-2.5 rounded-full text-xs font-semibold text-white shadow-lg whitespace-nowrap" style="background: var(--primary-dark);">
+        Bildirim
+    </div>
+
+    <!-- ==========================================
+         WEB CRYPTO (AES-256) + FIREBASE + CANVAS MOTORU
+         ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. WEB CRYPTO API (AES-GCM 256-BIT + PBKDF2)
+        // ==========================================
+        const VERIFIER_PLAIN = 'BIZIM_HIKAYEMIZ_E2EE_OK';
+        const enc = new TextEncoder();
+        const dec = new TextDecoder();
+
+        function bufToB64(buf) {
+            const bytes = new Uint8Array(buf);
+            let bin = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return btoa(bin);
+        }
+
+        function b64ToBuf(b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes;
+        }
+
+        async function deriveKeyFromPassword(password, saltB64) {
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']
+            );
+            return crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: b64ToBuf(saltB64), iterations: 100000, hash: 'SHA-256' },
+                keyMaterial,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        }
+
+        async function encryptJSON(obj, key) {
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const ct = await crypto.subtle.encrypt(
+                { name: 'AES-GCM', iv },
+                key,
+                enc.encode(JSON.stringify(obj))
+            );
+            return { iv: bufToB64(iv), ct: bufToB64(ct) };
+        }
+
+        async function decryptJSON(payload, key) {
+            const plainBuf = await crypto.subtle.decrypt(
+                { name: 'AES-GCM', iv: b64ToBuf(payload.iv) },
+                key,
+                b64ToBuf(payload.ct)
+            );
+            return JSON.parse(dec.decode(plainBuf));
+        }
+
+        async function sha256Hex(str) {
+            const hashBuf = await crypto.subtle.digest('SHA-256', enc.encode(str));
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // ==========================================
+        // 2. GLOBAL DURUM & SABİTLER
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const todayStr = new Date().toISOString().split('T')[0];
+        const defaultStartDate = (() => {
+            const d = new Date();
+            d.setFullYear(d.getFullYear() - 1);
+            return d.toISOString().split('T')[0];
+        })();
+
+        const starterBucketItems = [
+            { text: 'Birlikte Japonya\'da sakura mevsimini görmek', category: 'Gezi', completed: false },
+            { text: 'Evde kendi ramen gecemizi yapmak', category: 'Yemek', completed: false },
+            { text: 'Studio Ghibli film maratonu', category: 'Film/Anime', completed: false },
+            { text: 'Gün batımında sahilde yürüyüş', category: 'Hayaller', completed: true }
+        ];
+
+        const appData = {
+            settings: {
+                partner1: 'Sen',
+                partner2: 'Ben',
+                startDate: defaultStartDate,
+                theme: 'sakura',
+                sakuraEnabled: true,
+                dailyNote: 'Seninle geçen her mevsim, Tokyo\'da bahar gibi...'
+            },
+            roomMeta: {
+                locked: false,
+                allowedDevices: []
+            },
+            photos: [],
+            events: [],
+            bucketList: []
+        };
+
+        const uiState = {
+            roomCode: null,
+            cryptoKey: null,
+            pinHash: null,
+            pinMode: 'unlock', // 'unlock' | 'setup' | 'disable'
+            pinBuffer: '',
+            failedAttempts: 0,
+            lockoutUntil: 0,
+            bucketFilter: 'all',
+            calendarViewDate: new Date(),
+            selectedDate: todayStr,
+            compressedPhotoData: null,
+            activeLightboxPhotoId: null,
+            selectedThemeChoice: 'sakura'
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let activeUnsubscribers = [];
+        let debounceSyncTimer = null;
+
+        const turkishMonths = [
+            'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+            'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+        ];
+        const themeMetaColors = { sakura: '#fbf8f5', matcha: '#f7f8f4', kyoto: '#141c33', torii: '#fcf9f2' };
+        const categoryIcons = {
+            'Buluşma': '☕', 'Özel Gün': '🌸', 'Seyahat': '✈️', 'Not': '💌',
+            'Gezi': '✈️', 'Film/Anime': '🎬', 'Yemek': '🍜', 'Hayaller': '✨'
+        };
+        const eventCategoryColors = {
+            'Buluşma': '#d97b8c', 'Özel Gün': '#c53d43', 'Seyahat': '#5f8d72', 'Not': '#c79a63'
+        };
+        const omikujiFortunes = [
+            { level: '大吉 · Daikichi (Büyük Şans)', text: 'Bugün aranızdaki uyum zirvede! Birlikte yeni bir kahveci keşfetmek veya uzun bir yürüyüşe çıkmak için harika bir gün.' },
+            { level: '中吉 · Chukichi (Güzel Şans)', text: 'Küçük bir sürpriz büyük bir gülümseme getirecek. Ona en sevdiği tatlıyı alıp akşam birlikte keyif yapabilirsiniz.' },
+            { level: '小吉 · Shokichi (Tatlı Şans)', text: 'Sakin ve huzurlu bir enerji var. Telefonları bir kenara bırakıp en sevdiğiniz filmlerden birini izlemek çok iyi gelecek.' },
+            { level: '吉 · Kichi (Şanslı Gün)', text: 'Eski fotoğraflarınıza bakıp anıları tazelemek için güzel bir zaman. Bir sonraki tatil hayalinizi bugünden planlayın!' },
+            { level: '大吉 · Daikichi (Büyük Şans)', text: 'Aşk enerjiniz çok parlak! Akşam birlikte mutfağa girip kendi özel yemeğinizi hazırlayın.' },
+            { level: '中吉 · Chukichi (Güzel Şans)', text: 'Bugün ona ne kadar değer verdiğini küçük bir notla hatırlat. Ema dilek tahtasına yeni bir cümle yazmanın tam vakti.' }
+        ];
+
+        // ==========================================
+        // 3. 60 FPS CANVAS SAKURA MOTORU
+        // ==========================================
+        const sakuraEngine = (() => {
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d', { alpha: true });
+            let petals = [];
+            let rafId = null;
+            let running = false;
+            let petalRgb = '244, 184, 196';
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function initPetals() {
+                petals = [];
+                const count = window.innerWidth < 500 ? 14 : 20;
+                for (let i = 0; i < count; i++) {
+                    petals.push({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        size: 5 + Math.random() * 5,
+                        speedY: 0.45 + Math.random() * 0.65,
+                        speedX: 0.25 + Math.random() * 0.4,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: (Math.random() - 0.5) * 0.025,
+                        swayOffset: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            function updateColor() {
+                const val = getComputedStyle(document.body).getPropertyValue('--petal-rgb').trim();
+                if (val) petalRgb = val;
+            }
+
+            function frame(t) {
+                if (!running) return;
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                ctx.fillStyle = `rgba(${petalRgb}, 0.65)`;
+
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(t * 0.001 + p.swayOffset) * 0.35;
+                    p.angle += p.spin;
+
+                    if (p.y > window.innerHeight + 16) {
+                        p.y = -16;
+                        p.x = Math.random() * window.innerWidth;
+                    }
+                    if (p.x > window.innerWidth + 16) p.x = -16;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                rafId = requestAnimationFrame(frame);
+            }
+
+            function start() {
+                if (running) return;
+                resize();
+                if (petals.length === 0) initPetals();
+                updateColor();
+                running = true;
+                rafId = requestAnimationFrame(frame);
+            }
+
+            function stop() {
+                running = false;
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = null;
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            }
+
+            window.addEventListener('resize', resize, { passive: true });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = null;
+                } else if (running && appData.settings.sakuraEnabled) {
+                    rafId = requestAnimationFrame(frame);
+                }
+            });
+
+            return { start, stop, updateColor };
+        })();
+
+        // ==========================================
+        // 4. YARDIMCI UI FONKSİYONLARI
+        // ==========================================
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        function formatTurkishDate(dateStr) {
+            if (!dateStr) return '-';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            if (!y || !m || !d) return dateStr;
+            return `${d} ${turkishMonths[m - 1]} ${y}`;
+        }
+
+        function getDeviceLabel() {
+            const ua = navigator.userAgent;
+            if (/iPhone/i.test(ua)) return 'iPhone';
+            if (/iPad/i.test(ua)) return 'iPad';
+            if (/Android/i.test(ua)) return 'Android Telefon';
+            if (/Mac/i.test(ua)) return 'Mac';
+            if (/Windows/i.test(ua)) return 'Windows PC';
+            return 'Tarayıcı Cihazı';
+        }
+
+        function setSyncStatus(state, text) {
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-status-text');
+            label.textContent = text;
+            dot.classList.remove('bg-emerald-500', 'bg-amber-400', 'bg-red-500');
+            if (state === 'online') dot.classList.add('bg-emerald-500');
+            else if (state === 'error') dot.classList.add('bg-red-500');
+            else dot.classList.add('bg-amber-400');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        let confirmAction = null;
+        function askConfirm(message, onOk) {
+            document.getElementById('confirm-message').textContent = message;
+            confirmAction = onOk;
+            openModal('modal-confirm');
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Çift kodu kopyalandı!');
+            } catch (_) {
+                showToast('Kod: ' + text);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function generateRoomCode() {
+            const words = ['SAKURA', 'KYOTO', 'MATCHA', 'TORII', 'HANKO', 'FUJI'];
+            const word = words[Math.floor(Math.random() * words.length)];
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return `${word}-${num}`;
+        }
+
+        function sanitizeRoomCode(raw) {
+            return raw.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        }
+
+        function applyTheme(theme) {
+            const t = theme || 'sakura';
+            document.body.setAttribute('data-theme', t);
+            uiState.selectedThemeChoice = t;
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', themeMetaColors[t] || '#fbf8f5');
+            sakuraEngine.updateColor();
+
+            document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+                const isSelected = btn.dataset.themeChoice === t;
+                btn.style.borderColor = isSelected ? 'var(--primary)' : 'var(--border-soft)';
+                btn.style.backgroundColor = isSelected ? 'var(--bg-soft)' : 'transparent';
+            });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`tab-${tabName}`);
+            if (panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                btn.classList.toggle('text-primary', active);
+                btn.classList.toggle('text-muted', !active);
+                btn.querySelector('span').classList.toggle('font-semibold', active);
+            });
+
+            if (tabName === 'calendar') renderCalendar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 5. 4 HANELİ PIN EKRAN KİLİDİ
+        // ==========================================
+        function openPinScreen(mode) {
+            uiState.pinMode = mode;
+            uiState.pinBuffer = '';
+            updatePinDots();
+            document.getElementById('pin-error-msg').textContent = '';
+
+            const title = document.getElementById('pin-screen-title');
+            const sub = document.getElementById('pin-screen-subtitle');
+            const cancelBtn = document.getElementById('pin-cancel-btn');
+            const spacer = document.getElementById('pin-spacer');
+
+            if (mode === 'setup') {
+                title.textContent = 'Yeni PIN Belirle';
+                sub.textContent = '4 haneli gizlilik PIN kodunu gir';
+                cancelBtn.classList.remove('hidden');
+                spacer.classList.add('hidden');
+            } else if (mode === 'disable') {
+                title.textContent = 'PIN Kilidini Kapat';
+                sub.textContent = 'Kapatmak için mevcut 4 haneli PIN kodunu gir';
+                cancelBtn.classList.remove('hidden');
+                spacer.classList.add('hidden');
+            } else {
+                title.textContent = 'Uygulama Kilidi';
+                sub.textContent = 'Devam etmek için 4 haneli PIN kodunu gir';
+                cancelBtn.classList.add('hidden');
+                spacer.classList.remove('hidden');
+            }
+
+            const screen = document.getElementById('pin-lock-screen');
+            screen.classList.remove('hidden');
+            screen.classList.add('flex');
+        }
+
+        function closePinScreen() {
+            const screen = document.getElementById('pin-lock-screen');
+            screen.classList.add('hidden');
+            screen.classList.remove('flex');
+            uiState.pinBuffer = '';
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('#pin-dots .pin-dot');
+            dots.forEach((d, i) => d.classList.toggle('filled', i < uiState.pinBuffer.length));
+        }
+
+        async function handlePinComplete() {
+            const enteredHash = await sha256Hex(uiState.pinBuffer);
+            if (uiState.pinMode === 'setup') {
+                uiState.pinHash = enteredHash;
+                await saveUserPref({ pinHash: enteredHash });
+                updatePinSettingsUI();
+                closePinScreen();
+                showToast('4 haneli PIN kilidi aktif!');
+            } else if (uiState.pinMode === 'disable') {
+                if (enteredHash === uiState.pinHash) {
+                    uiState.pinHash = null;
+                    await saveUserPref({ pinHash: null });
+                    updatePinSettingsUI();
+                    closePinScreen();
+                    showToast('PIN kilidi kapatıldı.');
+                } else {
+                    document.getElementById('pin-error-msg').textContent = 'Hatalı PIN kodu!';
+                    uiState.pinBuffer = '';
+                    updatePinDots();
+                }
+            } else {
+                if (enteredHash === uiState.pinHash) {
+                    closePinScreen();
+                } else {
+                    document.getElementById('pin-error-msg').textContent = 'Hatalı PIN kodu!';
+                    uiState.pinBuffer = '';
+                    updatePinDots();
+                }
+            }
+        }
+
+        function updatePinSettingsUI() {
+            const label = document.getElementById('pin-status-label');
+            const btn = document.getElementById('btn-manage-pin');
+            if (uiState.pinHash) {
+                label.textContent = 'Aktif (4 Haneli PIN)';
+                btn.textContent = 'Kapat';
+            } else {
+                label.textContent = 'Kapalı';
+                btn.textContent = 'Ayarla';
+            }
+        }
+
+        // ==========================================
+        // 6. FIREBASE BAŞLATMA & GÜVENLİ ODA YÖNETİMİ
+        // ==========================================
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    setSyncStatus('error', 'Çevrimdışı Mod');
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    await loadUserPrefs();
+                });
+            } catch (err) {
+                console.error('Firebase hatası:', err);
+                setSyncStatus('error', 'Bağlantı Hatası');
+            }
+        }
+
+        async function loadUserPrefs() {
+            if (!currentUser || !db) return;
+            try {
+                const prefRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'prefs', 'profile');
+                const snap = await getDoc(prefRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.pinHash) {
+                        uiState.pinHash = data.pinHash;
+                        updatePinSettingsUI();
+                        openPinScreen('unlock');
+                    }
+                    if (data.roomCode) {
+                        document.getElementById('join-room-code').value = data.roomCode;
+                    }
+                }
+            } catch (err) {
+                console.error('Tercihler okunamadı:', err);
+            }
+            document.getElementById('preview-new-code').textContent = generateRoomCode();
+            setSyncStatus('pending', 'Giriş Bekleniyor');
+            openModal('modal-room-setup');
+        }
+
+        async function saveUserPref(updates) {
+            if (!currentUser || !db) return;
+            const prefRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'prefs', 'profile');
+            await setDoc(prefRef, { ...updates, updatedAt: Date.now() }, { merge: true });
+        }
+
+        function clearListeners() {
+            activeUnsubscribers.forEach(u => { try { u(); } catch (_) {} });
+            activeUnsubscribers = [];
+        }
+
+        function showAuthError(msg) {
+            const el = document.getElementById('auth-error-banner');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function hideAuthError() {
+            document.getElementById('auth-error-banner').classList.add('hidden');
+        }
+
+        async function createEncryptedRoom(roomCode, password) {
+            if (!currentUser || !db) return;
+            hideAuthError();
+            const cleanCode = sanitizeRoomCode(roomCode);
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', cleanCode);
+            const existing = await getDoc(roomRef);
+            if (existing.exists()) {
+                showAuthError('Bu çift kodu zaten kullanılıyor. Lütfen yeni bir kod üretin.');
+                return;
+            }
+
+            const saltB64 = bufToB64(crypto.getRandomValues(new Uint8Array(16)));
+            const key = await deriveKeyFromPassword(password, saltB64);
+            const verifier = await encryptJSON({ check: VERIFIER_PLAIN }, key);
+            const encryptedSettings = await encryptJSON(appData.settings, key);
+
+            const myDevice = { id: currentUser.uid, name: getDeviceLabel(), joinedAt: Date.now() };
+            await setDoc(roomRef, {
+                salt: saltB64,
+                verifier,
+                locked: false,
+                allowedDevices: [myDevice],
+                encryptedSettings,
+                createdAt: Date.now()
+            });
+
+            // Başlangıç Japon listesi (şifreli)
+            const bucketCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${cleanCode}_bucket`);
+            for (const item of starterBucketItems) {
+                const encrypted = await encryptJSON(item, key);
+                await addDoc(bucketCol, { encrypted, createdAt: Date.now() });
+            }
+
+            await saveUserPref({ roomCode: cleanCode });
+            startEncryptedSession(cleanCode, key);
+            showToast(`Şifreli odanız hazır: ${cleanCode}`);
+        }
+
+        async function joinEncryptedRoom(rawCode, password) {
+            if (!currentUser || !db) return;
+            hideAuthError();
+
+            // Bruteforce koruması
+            const now = Date.now();
+            if (now < uiState.lockoutUntil) {
+                const sec = Math.ceil((uiState.lockoutUntil - now) / 1000);
+                showAuthError(`Çok fazla hatalı deneme! Lütfen ${sec} saniye bekleyin.`);
+                return;
+            }
+
+            const cleanCode = sanitizeRoomCode(rawCode);
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', cleanCode);
+            const snap = await getDoc(roomRef);
+            if (!snap.exists()) {
+                showAuthError('Bu Çift Kodu ile bir oda bulunamadı.');
+                return;
+            }
+
+            const roomData = snap.data();
+
+            // 2 Cihaz Kilidi Kontrolü
+            const allowed = Array.isArray(roomData.allowedDevices) ? roomData.allowedDevices : [];
+            const isDeviceAllowed = allowed.some(d => d.id === currentUser.uid);
+            if (roomData.locked && !isDeviceAllowed) {
+                showAuthError('Bu oda kilitli! Yeni cihaz girişine izin verilmiyor.');
+                return;
+            }
+
+            // Şifre Doğrulama (PBKDF2 + AES-GCM)
+            try {
+                const key = await deriveKeyFromPassword(password, roomData.salt);
+                const checkObj = await decryptJSON(roomData.verifier, key);
+                if (checkObj.check !== VERIFIER_PLAIN) throw new Error('Invalid');
+
+                uiState.failedAttempts = 0;
+
+                // Cihazı beyaz listeye ekle
+                if (!isDeviceAllowed) {
+                    const updatedDevices = [...allowed, { id: currentUser.uid, name: getDeviceLabel(), joinedAt: Date.now() }];
+                    await updateDoc(roomRef, { allowedDevices: updatedDevices });
+                }
+
+                await saveUserPref({ roomCode: cleanCode });
+                startEncryptedSession(cleanCode, key);
+                showToast('Şifre çözüldü, hoş geldiniz!');
+            } catch (_) {
+                uiState.failedAttempts += 1;
+                if (uiState.failedAttempts >= 5) {
+                    uiState.lockoutUntil = Date.now() + 30000;
+                    uiState.failedAttempts = 0;
+                    showAuthError('5 hatalı deneme! Güvenlik için 30 saniye kilitlendi.');
+                } else {
+                    showAuthError(`Gizli şifre hatalı! (${5 - uiState.failedAttempts} deneme hakkı kaldı)`);
+                }
+            }
+        }
+
+        function startEncryptedSession(roomCode, key) {
+            clearListeners();
+            uiState.roomCode = roomCode;
+            uiState.cryptoKey = key;
+            document.getElementById('settings-room-code').textContent = roomCode;
+            closeModal('modal-room-setup');
+            setSyncStatus('online', `Şifreli · ${roomCode}`);
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomCode);
+
+            // 1) Oda & Ayarlar Dinleyicisi
+            const unsubRoom = onSnapshot(roomRef, async (snap) => {
+                if (!snap.exists()) return;
+                const data = snap.data();
+
+                // Cihaz çıkarıldıysa anında oturumu kapat
+                const allowed = Array.isArray(data.allowedDevices) ? data.allowedDevices : [];
+                if (data.locked && !allowed.some(d => d.id === currentUser.uid)) {
+                    logoutRoom('Bu cihazın erişimi kaldırıldı.');
+                    return;
+                }
+
+                appData.roomMeta.locked = !!data.locked;
+                appData.roomMeta.allowedDevices = allowed;
+                renderDeviceList();
+
+                if (data.encryptedSettings) {
+                    try {
+                        const decrypted = await decryptJSON(data.encryptedSettings, key);
+                        appData.settings = { ...appData.settings, ...decrypted };
+                        renderHomeStatic();
+                        updateLiveCounter();
+                        if (appData.settings.sakuraEnabled) sakuraEngine.start();
+                        else sakuraEngine.stop();
+                        renderCalendar();
+                    } catch (e) {
+                        console.error('Ayarlar çözülemedi:', e);
+                    }
+                }
+            }, (err) => {
+                console.error('Oda dinleme hatası:', err);
+                setSyncStatus('error', 'Senkron Hatası');
+            });
+            activeUnsubscribers.push(unsubRoom);
+
+            // 2) Fotoğraflar Dinleyicisi
+            const photosCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_photos`);
+            const unsubPhotos = onSnapshot(photosCol, async (snap) => {
+                const list = [];
+                for (const d of snap.docs) {
+                    try {
+                        const decObj = await decryptJSON(d.data().encrypted, key);
+                        list.push({ id: d.id, ...decObj, createdAt: d.data().createdAt || 0 });
+                    } catch (_) {}
+                }
+                list.sort((a, b) => b.createdAt - a.createdAt);
+                appData.photos = list;
+                renderPhotos();
+            }, (err) => console.error('Fotoğraf hatası:', err));
+            activeUnsubscribers.push(unsubPhotos);
+
+            // 3) Takvim Dinleyicisi
+            const eventsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_events`);
+            const unsubEvents = onSnapshot(eventsCol, async (snap) => {
+                const list = [];
+                for (const d of snap.docs) {
+                    try {
+                        const decObj = await decryptJSON(d.data().encrypted, key);
+                        list.push({ id: d.id, ...decObj, createdAt: d.data().createdAt || 0 });
+                    } catch (_) {}
+                }
+                list.sort((a, b) => a.createdAt - b.createdAt);
+                appData.events = list;
+                renderCalendar();
+            }, (err) => console.error('Takvim hatası:', err));
+            activeUnsubscribers.push(unsubEvents);
+
+            // 4) Listemiz Dinleyicisi
+            const bucketCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_bucket`);
+            const unsubBucket = onSnapshot(bucketCol, async (snap) => {
+                const list = [];
+                for (const d of snap.docs) {
+                    try {
+                        const decObj = await decryptJSON(d.data().encrypted, key);
+                        list.push({ id: d.id, ...decObj, createdAt: d.data().createdAt || 0 });
+                    } catch (_) {}
+                }
+                list.sort((a, b) => b.createdAt - a.createdAt);
+                appData.bucketList = list;
+                renderBucketList();
+            }, (err) => console.error('Liste hatası:', err));
+            activeUnsubscribers.push(unsubBucket);
+        }
+
+        function logoutRoom(reasonMsg) {
+            clearListeners();
+            uiState.roomCode = null;
+            uiState.cryptoKey = null;
+            appData.photos = [];
+            appData.events = [];
+            appData.bucketList = [];
+            closeModal('modal-settings');
+            setSyncStatus('pending', 'Oturum Kapalı');
+            document.getElementById('join-room-pass').value = '';
+            openModal('modal-room-setup');
+            if (reasonMsg) showToast(reasonMsg);
+        }
+
+        // Debounced Ayarlar Senkronizasyonu (600ms)
+        function syncEncryptedSettingsDebounced() {
+            clearTimeout(debounceSyncTimer);
+            debounceSyncTimer = setTimeout(async () => {
+                if (!currentUser || !db || !uiState.roomCode || !uiState.cryptoKey) return;
+                const encryptedSettings = await encryptJSON(appData.settings, uiState.cryptoKey);
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', uiState.roomCode), { encryptedSettings });
+            }, 600);
+        }
+
+        function renderDeviceList() {
+            const listEl = document.getElementById('authorized-devices-list');
+            const countEl = document.getElementById('device-count');
+            const toggleEl = document.getElementById('settings-room-lock-toggle');
+            toggleEl.checked = appData.roomMeta.locked;
+            countEl.textContent = appData.roomMeta.allowedDevices.length;
+
+            listEl.innerHTML = appData.roomMeta.allowedDevices.map(dev => {
+                const isMe = currentUser && dev.id === currentUser.uid;
+                return `
+                    <div class="flex items-center justify-between text-[11px] bg-white/50 px-2.5 py-1.5 rounded-xl">
+                        <div class="truncate">
+                            <span class="font-semibold">${escapeHtml(dev.name)}</span>
+                            ${isMe ? '<span class="text-primary font-bold ml-1">(Bu Cihaz)</span>' : ''}
+                        </div>
+                        ${!isMe ? `<button type="button" data-remove-device="${dev.id}" class="text-red-500 font-semibold hover:underline shrink-0 ml-2">Çıkar</button>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('[data-remove-device]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.removeDevice;
+                    askConfirm('Bu cihazın odaya erişimini kaldırmak istiyor musun?', async () => {
+                        const filtered = appData.roomMeta.allowedDevices.filter(d => d.id !== targetId);
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', uiState.roomCode), {
+                            allowedDevices: filtered
+                        });
+                        showToast('Cihaz çıkarıldı.');
+                    });
+                });
+            });
+        }
+
+        // ==========================================
+        // 7. ANA SAYFA: SIFIR RE-RENDER CANLI SAYAÇ
+        // ==========================================
+        const elDays = document.getElementById('counter-total-days');
+        const elYmd = document.getElementById('counter-ymd-summary');
+        const elHours = document.getElementById('counter-hours');
+        const elMins = document.getElementById('counter-minutes');
+        const elSecs = document.getElementById('counter-seconds');
+
+        function renderHomeStatic() {
+            document.getElementById('hero-partner-1').textContent = appData.settings.partner1 || 'Sen';
+            document.getElementById('hero-partner-2').textContent = appData.settings.partner2 || 'Ben';
+            document.getElementById('counter-start-date-label').textContent = `Başlangıç: ${formatTurkishDate(appData.settings.startDate)}`;
+            document.getElementById('daily-note-text').textContent = `"${appData.settings.dailyNote || ''}"`;
+            applyTheme(appData.settings.theme);
+        }
+
+        function updateLiveCounter() {
+            const startStr = appData.settings.startDate || defaultStartDate;
+            const [sy, sm, sd] = startStr.split('-').map(Number);
+            const startDate = new Date(sy, sm - 1, sd, 0, 0, 0);
+            const now = new Date();
+
+            let diffMs = now - startDate;
+            if (diffMs < 0) diffMs = 0;
+
+            const totalDays = Math.floor(diffMs / 86400000);
+            const hours = Math.floor((diffMs / 3600000) % 24);
+            const minutes = Math.floor((diffMs / 60000) % 60);
+            const seconds = Math.floor((diffMs / 1000) % 60);
+
+            // Yıl, Ay, Gün hesabı
+            let years = now.getFullYear() - sy;
+            let months = now.getMonth() - (sm - 1);
+            let days = now.getDate() - sd;
+            if (days < 0) {
+                months -= 1;
+                const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                days += prevMonthDays;
+            }
+            if (months < 0) {
+                years -= 1;
+                months += 12;
+            }
+            if (years < 0) { years = 0; months = 0; days = 0; }
+
+            // Sadece rakam metinlerini güncelle (sıfır re-render)
+            elDays.textContent = totalDays.toLocaleString('tr-TR');
+            elYmd.textContent = `${years} Yıl · ${months} Ay · ${days} Gün`;
+            elHours.textContent = String(hours).padStart(2, '0');
+            elMins.textContent = String(minutes).padStart(2, '0');
+            elSecs.textContent = String(seconds).padStart(2, '0');
+
+            // Dönüm Noktası
+            const nextHundred = (Math.floor(totalDays / 100) + 1) * 100;
+            const nextHundredDate = new Date(startDate.getTime() + nextHundred * 86400000);
+            const daysToHundred = Math.ceil((nextHundredDate - now) / 86400000);
+
+            let nextAnnivYear = now.getFullYear();
+            let nextAnnivDate = new Date(nextAnnivYear, sm - 1, sd, 0, 0, 0);
+            if (nextAnnivDate <= now) {
+                nextAnnivYear++;
+                nextAnnivDate = new Date(nextAnnivYear, sm - 1, sd, 0, 0, 0);
+            }
+            const annivNumber = nextAnnivYear - sy;
+            const daysToAnniv = Math.ceil((nextAnnivDate - now) / 86400000);
+
+            let title, targetDate, remaining, progressPercent;
+            if (annivNumber > 0 && daysToAnniv <= daysToHundred) {
+                title = `${annivNumber}. Yıldönümümüz`;
+                targetDate = nextAnnivDate;
+                remaining = daysToAnniv;
+                progressPercent = Math.min(100, Math.max(0, Math.round(((365 - daysToAnniv) / 365) * 100)));
+            } else {
+                title = `${nextHundred}. Günümüz`;
+                targetDate = nextHundredDate;
+                remaining = daysToHundred;
+                progressPercent = Math.min(100, Math.max(0, Math.round(((100 - daysToHundred) / 100) * 100)));
+            }
+
+            const dateFormatted = `${targetDate.getFullYear()}-${String(targetDate.getMonth() + 1).padStart(2, '0')}-${String(targetDate.getDate()).padStart(2, '0')}`;
+            document.getElementById('milestone-title').textContent = title;
+            document.getElementById('milestone-date').textContent = formatTurkishDate(dateFormatted);
+            document.getElementById('milestone-remaining').textContent = remaining;
+            document.getElementById('milestone-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('milestone-percent').textContent = `%${progressPercent}`;
+        }
+
+        // ==========================================
+        // 8. AKILLI FOTOĞRAF SIKIŞTIRMA (WEBP / 960PX)
+        // ==========================================
+        function compressImageSmart(file, maxWidth = 960) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                        // WebP desteği varsa WebP (%75), yoksa JPEG (%75)
+                        let out = canvas.toDataURL('image/webp', 0.75);
+                        if (!out.startsWith('data:image/webp')) {
+                            out = canvas.toDataURL('image/jpeg', 0.75);
+                        }
+                        resolve(out);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPhotos() {
+            const grid = document.getElementById('photos-grid');
+            const empty = document.getElementById('photos-empty');
+
+            if (appData.photos.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = appData.photos.map(p => `
+                <div data-photo-id="${p.id}" class="photo-card-item polaroid-card rounded-2xl p-2 pb-3 cursor-pointer flex flex-col">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-soft-accent mb-2">
+                        <img src="${p.imageUrl}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" onload="this.style.opacity=1" class="lazy-img w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-jp-serif font-bold text-xs truncate px-1">${escapeHtml(p.title)}</h4>
+                    <div class="flex items-center justify-between text-[10px] text-muted px-1 mt-0.5 gap-1">
+                        <span class="truncate">${formatTurkishDate(p.date)}</span>
+                        ${p.location ? `<span class="truncate shrink-0">📍 ${escapeHtml(p.location)}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('.photo-card-item').forEach(card => {
+                card.addEventListener('click', () => openLightbox(card.dataset.photoId));
+            });
+        }
+
+        function openLightbox(photoId) {
+            const p = appData.photos.find(item => item.id === photoId);
+            if (!p) return;
+            uiState.activeLightboxPhotoId = photoId;
+            document.getElementById('lightbox-img').src = p.imageUrl;
+            document.getElementById('lightbox-title').textContent = p.title;
+            document.getElementById('lightbox-date').textContent = formatTurkishDate(p.date);
+            document.getElementById('lightbox-location').textContent = p.location ? `· 📍 ${p.location}` : '';
+            document.getElementById('lightbox-desc').textContent = p.description || '';
+            openModal('modal-lightbox');
+        }
+
+        // ==========================================
+        // 9. TAKVİM
+        // ==========================================
+        function renderCalendar() {
+            const viewDate = uiState.calendarViewDate;
+            const year = viewDate.getFullYear();
+            const month = viewDate.getMonth();
+
+            document.getElementById('calendar-month-year').textContent = `${turkishMonths[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1);
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            let startWeekday = firstDay.getDay() - 1;
+            if (startWeekday < 0) startWeekday = 6;
+
+            const [sy, sm, sd] = (appData.settings.startDate || '').split('-').map(Number);
+            let html = '';
+
+            for (let i = 0; i < startWeekday; i++) html += `<div class="h-11"></div>`;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isSelected = uiState.selectedDate === dateStr;
+                const isToday = todayStr === dateStr;
+                const isAnniversaryDay = (sd === day);
+                const isYearlyAnniv = (sm === month + 1 && sd === day);
+                const dayEvents = appData.events.filter(e => e.date === dateStr);
+
+                let cls = 'cal-day-btn h-11 rounded-xl flex flex-col items-center justify-center relative text-xs font-medium transition ';
+                if (isSelected) cls += 'bg-primary text-white shadow-sm font-bold';
+                else if (isToday) cls += 'bg-soft-accent text-primary font-bold border border-soft';
+                else cls += 'hover:bg-soft-accent';
+
+                let marker = '';
+                if (isYearlyAnniv) marker = `<span class="text-[9px] leading-none mt-0.5">🌸</span>`;
+                else if (isAnniversaryDay) marker = `<span class="text-[8px] leading-none mt-0.5 opacity-80">♥</span>`;
+                else if (dayEvents.length > 0) {
+                    const dotColor = isSelected ? '#ffffff' : (eventCategoryColors[dayEvents[0].category] || 'var(--primary)');
+                    marker = `<span class="w-1.5 h-1.5 rounded-full mt-0.5" style="background: ${dotColor};"></span>`;
+                }
+
+                html += `<button data-date="${dateStr}" class="${cls}"><span>${day}</span>${marker}</button>`;
+            }
+
+            const grid = document.getElementById('calendar-days-grid');
+            grid.innerHTML = html;
+            grid.querySelectorAll('.cal-day-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    uiState.selectedDate = btn.dataset.date;
+                    renderCalendar();
+                });
+            });
+            renderSelectedDateEvents();
+        }
+
+        function renderSelectedDateEvents() {
+            document.getElementById('selected-date-label').textContent = formatTurkishDate(uiState.selectedDate);
+            const container = document.getElementById('selected-date-events');
+
+            const [sy, sm, sd] = (appData.settings.startDate || '').split('-').map(Number);
+            const [cy, cm, cd] = uiState.selectedDate.split('-').map(Number);
+            const isYearlyAnniv = (sm === cm && sd === cd);
+            const isMonthlyAnniv = (!isYearlyAnniv && sd === cd);
+
+            const dayEvents = appData.events.filter(e => e.date === uiState.selectedDate);
+            let html = '';
+
+            if (isYearlyAnniv) {
+                html += `<div class="p-3.5 rounded-2xl bg-soft-accent border border-soft flex items-center gap-3"><span class="text-xl">🌸</span><div><h5 class="text-xs font-bold text-primary">Yıldönümümüz!</h5><p class="text-[11px] text-muted">Birlikteliğimizin en özel günü</p></div></div>`;
+            } else if (isMonthlyAnniv) {
+                html += `<div class="p-3 rounded-2xl bg-soft-accent border border-soft flex items-center gap-2.5"><span class="text-base">💖</span><p class="text-xs font-medium text-primary">Aylık yıldönümü günümüz!</p></div>`;
+            }
+
+            if (dayEvents.length === 0 && !isYearlyAnniv && !isMonthlyAnniv) {
+                html += `<p class="text-xs text-muted text-center py-3">Bu tarih için kayıtlı bir plan veya not yok.</p>`;
+            } else {
+                html += dayEvents.map(ev => `
+                    <div class="p-3.5 rounded-2xl bg-soft-accent flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3 min-w-0">
+                            <span class="text-lg leading-none mt-0.5">${categoryIcons[ev.category] || '📌'}</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <h5 class="text-xs font-semibold truncate">${escapeHtml(ev.title)}</h5>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/60 text-muted shrink-0">${escapeHtml(ev.category)}</span>
+                                </div>
+                                ${ev.note ? `<p class="text-xs text-muted mt-1 leading-relaxed">${escapeHtml(ev.note)}</p>` : ''}
+                            </div>
+                        </div>
+                        <button data-delete-event="${ev.id}" class="text-muted hover:text-red-500 p-1 transition shrink-0">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            container.innerHTML = html;
+            container.querySelectorAll('[data-delete-event]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.deleteEvent;
+                    askConfirm('Bu takvim kaydını silmek istiyor musun?', async () => {
+                        if (!currentUser || !db || !uiState.roomCode) return;
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_events`, id));
+                        showToast('Kayıt silindi.');
+                    });
+                });
+            });
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 10. LİSTEMİZ (BUCKET LIST)
+        // ==========================================
+        function renderBucketList() {
+            const total = appData.bucketList.length;
+            const done = appData.bucketList.filter(i => i.completed).length;
+            const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+            document.getElementById('bucket-progress-text').textContent = `${done} / ${total}`;
+            document.getElementById('bucket-progress-bar').style.width = `${pct}%`;
+
+            let list = appData.bucketList;
+            if (uiState.bucketFilter === 'pending') list = list.filter(i => !i.completed);
+            if (uiState.bucketFilter === 'completed') list = list.filter(i => i.completed);
+
+            const container = document.getElementById('bucket-list-container');
+            const empty = document.getElementById('bucket-empty');
+
+            if (list.length === 0) {
+                container.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            container.innerHTML = list.map(item => `
+                <div class="washi-card rounded-2xl p-3.5 flex items-center justify-between gap-3 transition ${item.completed ? 'opacity-70' : ''}">
+                    <button data-toggle-bucket="${item.id}" class="flex items-center gap-3 flex-1 text-left min-w-0">
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${item.completed ? 'bg-primary border-transparent text-white' : 'border-soft'}">
+                            ${item.completed ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm font-medium truncate ${item.completed ? 'line-through text-muted' : ''}">${escapeHtml(item.text)}</p>
+                            <span class="text-[10px] text-muted">${categoryIcons[item.category] || '✨'} ${escapeHtml(item.category)}</span>
+                        </div>
+                    </button>
+                    <button data-delete-bucket="${item.id}" class="text-muted hover:text-red-500 p-1.5 transition shrink-0">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('[data-toggle-bucket]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.toggleBucket;
+                    const item = appData.bucketList.find(i => i.id === id);
+                    if (!item || !currentUser || !db || !uiState.roomCode || !uiState.cryptoKey) return;
+                    const updated = { text: item.text, category: item.category, completed: !item.completed };
+                    const encrypted = await encryptJSON(updated, uiState.cryptoKey);
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_bucket`, id), { encrypted });
+                });
+            });
+
+            container.querySelectorAll('[data-delete-bucket]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.deleteBucket;
+                    askConfirm('Bu hedefi listeden silmek istiyor musun?', async () => {
+                        if (!currentUser || !db || !uiState.roomCode) return;
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_bucket`, id));
+                        showToast('Listeden silindi.');
+                    });
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 11. OLAY DİNLEYİCİLERİ
+        // ==========================================
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+        document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
+
+        document.getElementById('btn-confirm-cancel').addEventListener('click', () => { closeModal('modal-confirm'); confirmAction = null; });
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => { closeModal('modal-confirm'); if (confirmAction) confirmAction(); confirmAction = null; });
+
+        // PIN Tuş Takımı
+        document.querySelectorAll('.pin-key').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (uiState.pinBuffer.length >= 4) return;
+                uiState.pinBuffer += btn.dataset.pinNum;
+                updatePinDots();
+                if (uiState.pinBuffer.length === 4) handlePinComplete();
+            });
+        });
+        document.getElementById('pin-backspace-btn').addEventListener('click', () => {
+            uiState.pinBuffer = uiState.pinBuffer.slice(0, -1);
+            updatePinDots();
+        });
+        document.getElementById('pin-cancel-btn').addEventListener('click', closePinScreen);
+
+        // Giriş / Oda Oluşturma Sekmeleri
+        const authTabJoin = document.getElementById('auth-tab-join');
+        const authTabCreate = document.getElementById('auth-tab-create');
+        const joinForm = document.getElementById('join-room-form');
+        const createForm = document.getElementById('create-room-form');
+
+        authTabJoin.addEventListener('click', () => {
+            hideAuthError();
+            authTabJoin.classList.add('bg-white/90', 'text-primary', 'shadow-sm');
+            authTabJoin.classList.remove('text-muted');
+            authTabCreate.classList.remove('bg-white/90', 'text-primary', 'shadow-sm');
+            authTabCreate.classList.add('text-muted');
+            joinForm.classList.remove('hidden');
+            createForm.classList.add('hidden');
+        });
+
+        authTabCreate.addEventListener('click', () => {
+            hideAuthError();
+            authTabCreate.classList.add('bg-white/90', 'text-primary', 'shadow-sm');
+            authTabCreate.classList.remove('text-muted');
+            authTabJoin.classList.remove('bg-white/90', 'text-primary', 'shadow-sm');
+            authTabJoin.classList.add('text-muted');
+            createForm.classList.remove('hidden');
+            joinForm.classList.add('hidden');
+        });
+
+        document.getElementById('btn-regen-code').addEventListener('click', () => {
+            document.getElementById('preview-new-code').textContent = generateRoomCode();
+        });
+
+        joinForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-join-submit');
+            btn.disabled = true;
+            btn.textContent = 'Doğrulanıyor...';
+            await joinEncryptedRoom(
+                document.getElementById('join-room-code').value,
+                document.getElementById('join-room-pass').value
+            );
+            btn.disabled = false;
+            btn.textContent = 'Şifreyi Çöz ve Gir';
+        });
+
+        createForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const p1 = document.getElementById('create-room-pass').value;
+            const p2 = document.getElementById('create-room-pass2').value;
+            if (p1 !== p2) {
+                showAuthError('Girdiğiniz şifreler eşleşmiyor!');
+                return;
+            }
+            const btn = document.getElementById('btn-create-submit');
+            btn.disabled = true;
+            btn.textContent = 'Şifreleniyor...';
+            await createEncryptedRoom(document.getElementById('preview-new-code').textContent, p1);
+            btn.disabled = false;
+            btn.textContent = '🌸 Şifreli Odayı Başlat';
+        });
+
+        // Güvenlik Merkezi İşlemleri
+        document.getElementById('btn-copy-room-code').addEventListener('click', () => {
+            if (uiState.roomCode) copyTextFallback(uiState.roomCode);
+        });
+
+        document.getElementById('btn-logout-room').addEventListener('click', () => {
+            askConfirm('Odadan çıkış yapmak istiyor musun? Tekrar girmek için Gizli Şifren gerekecek.', () => {
+                logoutRoom('Çıkış yapıldı.');
+            });
+        });
+
+        document.getElementById('settings-room-lock-toggle').addEventListener('change', async (e) => {
+            if (!currentUser || !db || !uiState.roomCode) return;
+            const locked = e.target.checked;
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', uiState.roomCode), { locked });
+            showToast(locked ? 'Oda kilitlendi! 3. cihaz giremez.' : 'Oda kilidi açıldı.');
+        });
+
+        document.getElementById('btn-manage-pin').addEventListener('click', () => {
+            closeModal('modal-settings');
+            openPinScreen(uiState.pinHash ? 'disable' : 'setup');
+        });
+
+        // Omikuji
+        document.getElementById('btn-draw-omikuji').addEventListener('click', () => {
+            const pick = omikujiFortunes[Math.floor(Math.random() * omikujiFortunes.length)];
+            document.getElementById('omikuji-result').innerHTML = `
+                <div class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold hanko-stamp mb-1">${pick.level}</div>
+                <p class="text-xs leading-relaxed">${pick.text}</p>
+            `;
+        });
+
+        // Ayarlar Modalı
+        document.getElementById('btn-open-settings').addEventListener('click', () => {
+            document.getElementById('settings-p1').value = appData.settings.partner1;
+            document.getElementById('settings-p2').value = appData.settings.partner2;
+            document.getElementById('settings-start-date').value = appData.settings.startDate;
+            document.getElementById('settings-sakura-toggle').checked = appData.settings.sakuraEnabled;
+            document.getElementById('settings-room-code').textContent = uiState.roomCode || '-';
+            applyTheme(appData.settings.theme);
+            renderDeviceList();
+            updatePinSettingsUI();
+            openModal('modal-settings');
+        });
+
+        document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
+        });
+
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appData.settings.partner1 = document.getElementById('settings-p1').value.trim() || 'Sen';
+            appData.settings.partner2 = document.getElementById('settings-p2').value.trim() || 'Ben';
+            appData.settings.startDate = document.getElementById('settings-start-date').value;
+            appData.settings.theme = uiState.selectedThemeChoice;
+            appData.settings.sakuraEnabled = document.getElementById('settings-sakura-toggle').checked;
+
+            renderHomeStatic();
+            updateLiveCounter();
+            if (appData.settings.sakuraEnabled) sakuraEngine.start();
+            else sakuraEngine.stop();
+            syncEncryptedSettingsDebounced();
+            closeModal('modal-settings');
+            showToast('Ayarlar şifrelenip kaydedildi!');
+        });
+
+        // Ema Dilek Tahtası
+        document.getElementById('btn-edit-note').addEventListener('click', () => {
+            document.getElementById('note-textarea').value = appData.settings.dailyNote || '';
+            openModal('modal-note');
+        });
+
+        document.getElementById('note-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appData.settings.dailyNote = document.getElementById('note-textarea').value.trim();
+            renderHomeStatic();
+            syncEncryptedSettingsDebounced();
+            closeModal('modal-note');
+            showToast('Dilek tahtası güncellendi!');
+        });
+
+        // Fotoğraf Ekleme & Silme
+        document.getElementById('btn-open-add-photo').addEventListener('click', () => {
+            document.getElementById('add-photo-form').reset();
+            document.getElementById('photo-date-input').value = todayStr;
+            document.getElementById('photo-preview').classList.add('hidden');
+            document.getElementById('photo-placeholder').classList.remove('hidden');
+            uiState.compressedPhotoData = null;
+            openModal('modal-add-photo');
+        });
+
+        document.getElementById('photo-file-input').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageSmart(file);
+                uiState.compressedPhotoData = compressed;
+                const preview = document.getElementById('photo-preview');
+                preview.src = compressed;
+                preview.classList.remove('hidden');
+                document.getElementById('photo-placeholder').classList.add('hidden');
+            } catch (_) {
+                showToast('Fotoğraf işlenemedi.');
+            }
+        });
+
+        document.getElementById('add-photo-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!uiState.compressedPhotoData) { showToast('Lütfen önce bir fotoğraf seç.'); return; }
+            if (!currentUser || !db || !uiState.roomCode || !uiState.cryptoKey) return;
+
+            const btn = document.getElementById('btn-save-photo');
+            btn.disabled = true;
+            btn.textContent = 'Şifreleniyor...';
+            try {
+                const payload = {
+                    imageUrl: uiState.compressedPhotoData,
+                    title: document.getElementById('photo-title-input').value.trim(),
+                    date: document.getElementById('photo-date-input').value,
+                    location: document.getElementById('photo-location-input').value.trim(),
+                    description: document.getElementById('photo-desc-input').value.trim()
+                };
+                const encrypted = await encryptJSON(payload, uiState.cryptoKey);
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_photos`), {
+                    encrypted,
+                    createdAt: Date.now()
+                });
+                closeModal('modal-add-photo');
+                showToast('Anı şifrelenip kaydedildi!');
+            } catch (_) {
+                showToast('Fotoğraf kaydedilemedi.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Şifrele ve Kaydet';
+            }
+        });
+
+        document.getElementById('btn-lightbox-delete').addEventListener('click', () => {
+            const id = uiState.activeLightboxPhotoId;
+            if (!id) return;
+            askConfirm('Bu anıyı galeriden kalıcı olarak silmek istiyor musun?', async () => {
+                closeModal('modal-lightbox');
+                if (!currentUser || !db || !uiState.roomCode) return;
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_photos`, id));
+                showToast('Fotoğraf silindi.');
+            });
+        });
+
+        // Takvim
+        document.getElementById('btn-prev-month').addEventListener('click', () => { uiState.calendarViewDate.setMonth(uiState.calendarViewDate.getMonth() - 1); renderCalendar(); });
+        document.getElementById('btn-next-month').addEventListener('click', () => { uiState.calendarViewDate.setMonth(uiState.calendarViewDate.getMonth() + 1); renderCalendar(); });
+        document.getElementById('btn-today-calendar').addEventListener('click', () => { uiState.calendarViewDate = new Date(); uiState.selectedDate = todayStr; renderCalendar(); });
+        document.getElementById('btn-toggle-event-form').addEventListener('click', () => document.getElementById('calendar-event-form').classList.toggle('hidden'));
+        document.getElementById('btn-cancel-event').addEventListener('click', () => document.getElementById('calendar-event-form').classList.add('hidden'));
+
+        document.getElementById('calendar-event-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !db || !uiState.roomCode || !uiState.cryptoKey) return;
+            const payload = {
+                date: uiState.selectedDate,
+                title: document.getElementById('event-title-input').value.trim(),
+                category: document.getElementById('event-category-input').value,
+                note: document.getElementById('event-note-input').value.trim()
+            };
+            const encrypted = await encryptJSON(payload, uiState.cryptoKey);
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_events`), {
+                encrypted,
+                createdAt: Date.now()
+            });
+            e.target.reset();
+            document.getElementById('calendar-event-form').classList.add('hidden');
+            showToast('Takvime şifreli eklendi!');
+        });
+
+        // Listemiz
+        document.getElementById('bucket-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('bucket-input');
+            const text = input.value.trim();
+            if (!text || !currentUser || !db || !uiState.roomCode || !uiState.cryptoKey) return;
+            const category = document.querySelector('input[name="bucket-cat"]:checked')?.value || 'Hayaller';
+            input.value = '';
+            const encrypted = await encryptJSON({ text, category, completed: false }, uiState.cryptoKey);
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `room_${uiState.roomCode}_bucket`), {
+                encrypted,
+                createdAt: Date.now()
+            });
+        });
+
+        document.querySelectorAll('.bucket-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                uiState.bucketFilter = btn.dataset.filter;
+                document.querySelectorAll('.bucket-filter-btn').forEach(b => {
+                    b.classList.remove('bg-white/90', 'text-primary', 'shadow-sm');
+                    b.classList.add('text-muted');
+                });
+                btn.classList.add('bg-white/90', 'text-primary', 'shadow-sm');
+                btn.classList.remove('text-muted');
+                renderBucketList();
+            });
+        });
+
+        // ==========================================
+        // 12. BAŞLATMA
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderHomeStatic();
+            updateLiveCounter();
+            renderCalendar();
+            sakuraEngine.start();
+            setInterval(updateLiveCounter, 1000);
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
